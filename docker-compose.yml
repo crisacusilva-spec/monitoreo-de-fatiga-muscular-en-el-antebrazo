@@ -1,0 +1,12 @@
+# docker compose up --build   →  http://localhost:8000
+services:
+  rsi-monitor:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./datos:/datos
+    # En Linux, para usar el BITalino real, descomenten y ajusten el puerto:
+    # devices:
+    #   - /dev/rfcomm0:/dev/rfcomm0
+    restart: unless-stopped
